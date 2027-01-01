@@ -1,0 +1,15 @@
+[orb_resource type="StandardMaterial3D" format=3]
+
+
+[resource]
+albedo_color = Color(0.36, 0.38, 0.19, 1)
+roughness = 0.8
+metallic = 0.0
+weather_enabled = true
+cull_mode = 2
+backlight_enabled = true
+backlight = Color(0.4, 0.4, 0.15, 1)
+wind = true
+wind_bend = 0.3
+wind_height = 1.7
+wind_flutter = 0.02

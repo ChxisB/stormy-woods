@@ -1,0 +1,53 @@
+// A tree seen from far off, on the kit's card. The near ones are drawn in full, so a card whose foot
+// is within near_radius of near_centre folds to nothing. A StandardMaterial3D cannot do that for one
+// instance of a MultiMesh.
+shader_type spatial;
+
+uniform sampler2D albedo_map : source_color, filter_linear_mipmap_anisotropic;
+uniform vec3 tint : source_color = vec3(0.6, 0.62, 0.6);
+uniform vec3 backlight : source_color = vec3(0.06, 0.08, 0.04);
+uniform vec3 near_centre;
+uniform float near_radius = 30.0;
+// The wind_bend and wind_height of the full tree this card stands for.
+uniform float bend = 0.4;
+uniform float height = 12.0;
+global uniform vec4 orblit_wind;
+global uniform vec2 orblit_wind_gust;
+
+// The engine's world_wind_at, so a card leans with the same gusts as the tree it stands for and the
+// swap between them does not jump.
+vec3 world_wind_at(vec3 point) {
+	float speed = length(orblit_wind.xz);
+	if (speed <= 0.0) {
+		return orblit_wind.xyz;
+	}
+	vec2 along = orblit_wind.xz / speed;
+	float k = TAU / orblit_wind_gust.x;
+	float s = k * (dot(point.xz, along) - orblit_wind_gust.y);
+	float t = k / 1.7 * dot(point.xz, vec2(-along.y, along.x));
+	float gust = 0.65 * sin(s + 1.5 * sin(t)) + 0.35 * sin(3.0 * s - 2.0 * t);
+	return orblit_wind.xyz * (1.0 + orblit_wind.w * gust);
+}
+
+void vertex() {
+	vec3 foot = MODEL_MATRIX[3].xyz;
+	if (distance(foot.xz, near_centre.xz) < near_radius) {
+		VERTEX = vec3(0.0);
+	} else {
+		float high = clamp(VERTEX.y / height, 0.0, 1.0);
+		vec3 push = world_wind_at(foot) * (0.1 * bend * high * high);
+		// The push is in the world, so it goes back through the basis that places the card.
+		mat3 basis = mat3(MODEL_MATRIX);
+		VERTEX += (push * basis) / vec3(dot(basis[0], basis[0]), dot(basis[1], basis[1]), dot(basis[2], basis[2]));
+	}
+}
+
+void fragment() {
+	vec4 drawn = texture(albedo_map, UV);
+	ALBEDO = drawn.rgb * tint;
+	ALPHA = drawn.a;
+	ALPHA_SCISSOR_THRESHOLD = 0.4;
+	ROUGHNESS = 0.9;
+	SPECULAR = 0.1;
+	BACKLIGHT = backlight;
+}

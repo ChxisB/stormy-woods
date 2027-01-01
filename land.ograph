@@ -1,0 +1,2525 @@
+[orb_resource type="GraphScript" format=3]
+
+[resource]
+functions = [{
+"frames": [],
+"name": "_start",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "../Ground"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "constant",
+"parameters": {
+&"value": "Ground3D"
+},
+"position": Vector2(0, 340)
+}, {
+"id": 4,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(300, 170)
+}, {
+"id": 5,
+"kind": "set",
+"parameters": {
+&"name": "ground"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 6,
+"kind": "constant",
+"parameters": {
+&"value": "land"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 7,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "get_meta"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 8,
+"kind": "set",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 9,
+"kind": "constant",
+"parameters": {
+&"value": "GroundBrush"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 10,
+"kind": "new",
+"parameters": {
+&"class": "GroundBrush"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 11,
+"kind": "set",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 12,
+"kind": "constant",
+"parameters": {
+&"value": "brush"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 13,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 14,
+"kind": "call_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "set_meta"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 15,
+"kind": "singleton",
+"parameters": {
+&"name": "Time"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 16,
+"kind": "query_method",
+"parameters": {
+&"class": "Time",
+&"method": "get_ticks_usec"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 17,
+"kind": "set_local",
+"parameters": {
+&"name": "began"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 18,
+"kind": "get",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 19,
+"kind": "constant",
+"parameters": {
+&"value": "seed"
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 20,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Dictionary",
+&"method": "get"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 21,
+"kind": "call_function",
+"parameters": {
+&"function": "raise_land",
+&"pins": 1
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 22,
+"kind": "call_function",
+"parameters": {
+&"function": "paint"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 23,
+"kind": "call_function",
+"parameters": {
+&"function": "grow"
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 24,
+"kind": "singleton",
+"parameters": {
+&"name": "Time"
+},
+"position": Vector2(3000, 1020)
+}, {
+"id": 25,
+"kind": "query_method",
+"parameters": {
+&"class": "Time",
+&"method": "get_ticks_usec"
+},
+"position": Vector2(3000, 850)
+}, {
+"id": 26,
+"kind": "local",
+"parameters": {
+&"name": "began"
+},
+"position": Vector2(3000, 680)
+}, {
+"id": 27,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(3000, 510)
+}, {
+"id": 28,
+"kind": "constant",
+"parameters": {
+&"value": 1000.0
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 29,
+"kind": "operator",
+"parameters": {
+&"operator": "/"
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 30,
+"kind": "set_local",
+"parameters": {
+&"name": "spent"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 31,
+"kind": "constant",
+"parameters": {
+&"value": "land "
+},
+"position": Vector2(3300, 680)
+}, {
+"id": 32,
+"kind": "local",
+"parameters": {
+&"name": "spent"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 33,
+"kind": "constant",
+"parameters": {
+&"value": " ms"
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 34,
+"kind": "query_utility",
+"parameters": {
+&"function": "str",
+&"pins": 3
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 35,
+"kind": "print",
+"parameters": {},
+"position": Vector2(3300, 0)
+}, {
+"id": 36,
+"kind": "call_function",
+"parameters": {
+&"function": "show_textures",
+&"wait": true
+},
+"position": Vector2(3600, 0)
+}],
+"wires": [[2, 0, 4, 0], [4, 0, 5, 1], [1, 0, 5, 0], [6, 0, 7, 1], [7, 0, 8, 1], [5, 0, 8, 0], [8, 0, 10, 0], [10, 1, 11, 1], [10, 0, 11, 0], [12, 0, 14, 2], [13, 0, 14, 3], [11, 0, 14, 0], [15, 0, 16, 0], [16, 0, 17, 1], [14, 0, 17, 0], [18, 0, 20, 0], [19, 0, 20, 1], [20, 0, 21, 2], [17, 0, 21, 0], [21, 0, 22, 0], [22, 0, 23, 0], [24, 0, 25, 0], [25, 0, 27, 0], [26, 0, 27, 1], [27, 0, 29, 0], [28, 0, 29, 1], [29, 0, 30, 1], [23, 0, 30, 0], [31, 0, 34, 0], [32, 0, 34, 1], [33, 0, 34, 2], [34, 0, 35, 1], [30, 0, 35, 0], [35, 0, 36, 0]]
+}, {
+"frames": [],
+"name": "show_textures",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "ground"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "get_property",
+"parameters": {
+&"class": "Ground3D",
+&"property": "palette"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "palette"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "local",
+"parameters": {
+&"name": "palette"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 6,
+"kind": "get_property",
+"parameters": {
+&"class": "GroundPalette",
+&"property": "slots"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 7,
+"kind": "each",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 8,
+"kind": "set_local",
+"parameters": {
+&"name": "each"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 9,
+"kind": "local",
+"parameters": {
+&"name": "each"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 10,
+"kind": "set_local",
+"parameters": {
+&"name": "item"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 11,
+"kind": "local",
+"parameters": {
+&"name": "item"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 12,
+"kind": "get_property",
+"parameters": {
+&"class": "GroundSlot",
+&"property": "albedo"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 13,
+"kind": "set_local",
+"parameters": {
+&"name": "color"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 14,
+"kind": "local",
+"parameters": {
+&"name": "item"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 15,
+"kind": "get_property",
+"parameters": {
+&"class": "GroundSlot",
+&"property": "normal"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 16,
+"kind": "set_local",
+"parameters": {
+&"name": "bumps"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 17,
+"kind": "local",
+"parameters": {
+&"name": "color"
+},
+"position": Vector2(2100, 1700)
+}, {
+"id": 18,
+"kind": "query_method",
+"parameters": {
+&"class": "Texture2D",
+&"method": "get_image"
+},
+"position": Vector2(2100, 1530)
+}, {
+"id": 19,
+"kind": "constant",
+"parameters": {
+&"value": null
+},
+"position": Vector2(2100, 1360)
+}, {
+"id": 20,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(2100, 1190)
+}, {
+"id": 21,
+"kind": "local",
+"parameters": {
+&"name": "bumps"
+},
+"position": Vector2(2100, 1020)
+}, {
+"id": 22,
+"kind": "query_method",
+"parameters": {
+&"class": "Texture2D",
+&"method": "get_image"
+},
+"position": Vector2(2100, 850)
+}, {
+"id": 23,
+"kind": "constant",
+"parameters": {
+&"value": null
+},
+"position": Vector2(2100, 680)
+}, {
+"id": 24,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 25,
+"kind": "constant",
+"parameters": {
+&"value": true
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 26,
+"kind": "select",
+"parameters": {},
+"position": Vector2(2100, 170)
+}, {
+"id": 27,
+"kind": "while",
+"parameters": {},
+"position": Vector2(2100, 0)
+}, {
+"id": 28,
+"kind": "constant",
+"parameters": {
+&"value": 0.05
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 29,
+"kind": "wait",
+"parameters": {},
+"position": Vector2(2400, 0)
+}, {
+"id": 30,
+"kind": "local",
+"parameters": {
+&"name": "palette"
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 31,
+"kind": "get_property",
+"parameters": {
+&"class": "GroundPalette",
+&"property": "slots"
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 32,
+"kind": "local",
+"parameters": {
+&"name": "palette"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 33,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundPalette",
+&"property": "slots"
+},
+"position": Vector2(2700, 0)
+}],
+"wires": [[2, 0, 3, 0], [3, 0, 4, 1], [1, 0, 4, 0], [5, 0, 6, 0], [6, 0, 7, 1], [4, 0, 7, 0], [7, 2, 8, 1], [7, 0, 8, 0], [9, 0, 10, 1], [8, 0, 10, 0], [11, 0, 12, 0], [12, 0, 13, 1], [10, 0, 13, 0], [14, 0, 15, 0], [15, 0, 16, 1], [13, 0, 16, 0], [17, 0, 18, 0], [18, 0, 20, 0], [19, 0, 20, 1], [21, 0, 22, 0], [22, 0, 24, 0], [23, 0, 24, 1], [20, 0, 26, 0], [25, 0, 26, 1], [24, 0, 26, 2], [26, 0, 27, 1], [16, 0, 27, 0], [28, 0, 29, 1], [27, 0, 29, 0], [30, 0, 31, 0], [32, 0, 33, 1], [31, 0, 33, 2], [7, 1, 33, 0]]
+}, {
+"frames": [],
+"name": "raise_land",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "seed",
+&"type": 2
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "FastNoiseLite"
+},
+"position": Vector2(0, 850)
+}, {
+"id": 3,
+"kind": "new",
+"parameters": {
+&"class": "FastNoiseLite"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "noise"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 5,
+"kind": "get",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(900, 680)
+}, {
+"id": 6,
+"kind": "constant",
+"parameters": {
+&"value": "frequency"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 7,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Dictionary",
+&"method": "get"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 8,
+"kind": "local",
+"parameters": {
+&"name": "noise"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 9,
+"kind": "set_property",
+"parameters": {
+&"class": "FastNoiseLite",
+&"property": "frequency"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 10,
+"kind": "get",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(1200, 680)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": "octaves"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 12,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Dictionary",
+&"method": "get"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 13,
+"kind": "local",
+"parameters": {
+&"name": "noise"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 14,
+"kind": "set_property",
+"parameters": {
+&"class": "FastNoiseLite",
+&"property": "fractal_octaves"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 15,
+"kind": "constant",
+"parameters": {
+&"value": "WorldNoisePass"
+},
+"position": Vector2(0, 680)
+}, {
+"id": 16,
+"kind": "new",
+"parameters": {
+&"class": "WorldNoisePass"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 17,
+"kind": "set_local",
+"parameters": {
+&"name": "shape"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 18,
+"kind": "local",
+"parameters": {
+&"name": "noise"
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 19,
+"kind": "local",
+"parameters": {
+&"name": "shape"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 20,
+"kind": "set_property",
+"parameters": {
+&"class": "WorldNoisePass",
+&"property": "noise"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 21,
+"kind": "local",
+"parameters": {
+&"name": "shape"
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 22,
+"kind": "make_array",
+"parameters": {
+&"pins": 1
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 23,
+"kind": "set_local",
+"parameters": {
+&"name": "passes"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 24,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(2700, 0)
+}, {
+"id": 25,
+"kind": "get",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(3000, 850)
+}, {
+"id": 26,
+"kind": "constant",
+"parameters": {
+&"value": "falloff"
+},
+"position": Vector2(3000, 680)
+}, {
+"id": 27,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Dictionary",
+&"method": "get"
+},
+"position": Vector2(3000, 510)
+}, {
+"id": 28,
+"kind": "constant",
+"parameters": {
+&"value": null
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 29,
+"kind": "operator",
+"parameters": {
+&"operator": "!="
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 30,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(3000, 0)
+}, {
+"id": 31,
+"kind": "get",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 32,
+"kind": "constant",
+"parameters": {
+&"value": "falloff"
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 33,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Dictionary",
+&"method": "get"
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 34,
+"kind": "set_local",
+"parameters": {
+&"name": "edge"
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 35,
+"kind": "constant",
+"parameters": {
+&"value": "WorldFalloffPass"
+},
+"position": Vector2(0, 510)
+}, {
+"id": 36,
+"kind": "new",
+"parameters": {
+&"class": "WorldFalloffPass"
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 37,
+"kind": "set_local",
+"parameters": {
+&"name": "fade"
+},
+"position": Vector2(3900, 0)
+}, {
+"id": 38,
+"kind": "local",
+"parameters": {
+&"name": "edge"
+},
+"position": Vector2(4200, 510)
+}, {
+"id": 39,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector2",
+&"pins": 2
+},
+"position": Vector2(4200, 340)
+}, {
+"id": 40,
+"kind": "local",
+"parameters": {
+&"name": "fade"
+},
+"position": Vector2(4200, 170)
+}, {
+"id": 41,
+"kind": "set_property",
+"parameters": {
+&"class": "WorldFalloffPass",
+&"property": "start"
+},
+"position": Vector2(4200, 0)
+}, {
+"id": 42,
+"kind": "local",
+"parameters": {
+&"name": "edge"
+},
+"position": Vector2(4500, 510)
+}, {
+"id": 43,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector2",
+&"pins": 2
+},
+"position": Vector2(4500, 340)
+}, {
+"id": 44,
+"kind": "local",
+"parameters": {
+&"name": "fade"
+},
+"position": Vector2(4500, 170)
+}, {
+"id": 45,
+"kind": "set_property",
+"parameters": {
+&"class": "WorldFalloffPass",
+&"property": "end"
+},
+"position": Vector2(4500, 0)
+}, {
+"id": 46,
+"kind": "local",
+"parameters": {
+&"name": "passes"
+},
+"position": Vector2(4800, 340)
+}, {
+"id": 47,
+"kind": "local",
+"parameters": {
+&"name": "fade"
+},
+"position": Vector2(4800, 170)
+}, {
+"id": 48,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "append"
+},
+"position": Vector2(4800, 0)
+}, {
+"id": 49,
+"kind": "constant",
+"parameters": {
+&"value": "WorldGenerator"
+},
+"position": Vector2(0, 340)
+}, {
+"id": 50,
+"kind": "new",
+"parameters": {
+&"class": "WorldGenerator"
+},
+"position": Vector2(5100, 0)
+}, {
+"id": 51,
+"kind": "set_local",
+"parameters": {
+&"name": "generator"
+},
+"position": Vector2(5400, 0)
+}, {
+"id": 52,
+"kind": "local",
+"parameters": {
+&"name": "generator"
+},
+"position": Vector2(5700, 170)
+}, {
+"id": 53,
+"kind": "set_property",
+"parameters": {
+&"class": "WorldGenerator",
+&"property": "seed"
+},
+"position": Vector2(5700, 0)
+}, {
+"id": 54,
+"kind": "constant",
+"parameters": {
+&"value": Vector3i(256, 256, 1)
+},
+"position": Vector2(6000, 340)
+}, {
+"id": 55,
+"kind": "local",
+"parameters": {
+&"name": "generator"
+},
+"position": Vector2(6000, 170)
+}, {
+"id": 56,
+"kind": "set_property",
+"parameters": {
+&"class": "WorldGenerator",
+&"property": "world_size"
+},
+"position": Vector2(6000, 0)
+}, {
+"id": 57,
+"kind": "local",
+"parameters": {
+&"name": "passes"
+},
+"position": Vector2(6300, 340)
+}, {
+"id": 58,
+"kind": "local",
+"parameters": {
+&"name": "generator"
+},
+"position": Vector2(6300, 170)
+}, {
+"id": 59,
+"kind": "set_property",
+"parameters": {
+&"class": "WorldGenerator",
+&"property": "passes"
+},
+"position": Vector2(6300, 0)
+}, {
+"id": 60,
+"kind": "constant",
+"parameters": {
+&"value": "generator"
+},
+"position": Vector2(6600, 340)
+}, {
+"id": 61,
+"kind": "local",
+"parameters": {
+&"name": "generator"
+},
+"position": Vector2(6600, 170)
+}, {
+"id": 62,
+"kind": "call_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "set_meta"
+},
+"position": Vector2(6600, 0)
+}, {
+"id": 63,
+"kind": "local",
+"parameters": {
+&"name": "generator"
+},
+"position": Vector2(6900, 680)
+}, {
+"id": 64,
+"kind": "constant",
+"parameters": {
+&"value": Vector3i(0, 0, 0)
+},
+"position": Vector2(6900, 510)
+}, {
+"id": 65,
+"kind": "constant",
+"parameters": {
+&"value": Vector3i(256, 256, 1)
+},
+"position": Vector2(6900, 340)
+}, {
+"id": 66,
+"kind": "query_method",
+"parameters": {
+&"class": "WorldGenerator",
+&"method": "generate_area"
+},
+"position": Vector2(6900, 170)
+}, {
+"id": 67,
+"kind": "set_local",
+"parameters": {
+&"name": "grid"
+},
+"position": Vector2(6900, 0)
+}, {
+"id": 68,
+"kind": "local",
+"parameters": {
+&"name": "grid"
+},
+"position": Vector2(7200, 340)
+}, {
+"id": 69,
+"kind": "query_method",
+"parameters": {
+&"class": "WorldGrid",
+&"method": "get_values"
+},
+"position": Vector2(7200, 170)
+}, {
+"id": 70,
+"kind": "set_local",
+"parameters": {
+&"name": "values"
+},
+"position": Vector2(7200, 0)
+}, {
+"id": 71,
+"kind": "constant",
+"parameters": {
+&"value": "Image"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 72,
+"kind": "new",
+"parameters": {
+&"class": "Image"
+},
+"position": Vector2(7500, 0)
+}, {
+"id": 73,
+"kind": "set_local",
+"parameters": {
+&"name": "image"
+},
+"position": Vector2(7800, 0)
+}, {
+"id": 74,
+"kind": "local",
+"parameters": {
+&"name": "image"
+},
+"position": Vector2(8100, 1190)
+}, {
+"id": 75,
+"kind": "constant",
+"parameters": {
+&"value": 256
+},
+"position": Vector2(8100, 1020)
+}, {
+"id": 76,
+"kind": "constant",
+"parameters": {
+&"value": 256
+},
+"position": Vector2(8100, 850)
+}, {
+"id": 77,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(8100, 680)
+}, {
+"id": 78,
+"kind": "constant",
+"parameters": {
+&"value": 8
+},
+"position": Vector2(8100, 510)
+}, {
+"id": 79,
+"kind": "local",
+"parameters": {
+&"name": "values"
+},
+"position": Vector2(8100, 340)
+}, {
+"id": 80,
+"kind": "query_builtin",
+"parameters": {
+&"type": "PackedFloat32Array",
+&"method": "to_byte_array"
+},
+"position": Vector2(8100, 170)
+}, {
+"id": 81,
+"kind": "call_method",
+"parameters": {
+&"class": "Image",
+&"method": "set_data"
+},
+"position": Vector2(8100, 0)
+}, {
+"id": 82,
+"kind": "get",
+"parameters": {
+&"name": "ground"
+},
+"position": Vector2(8400, 1190)
+}, {
+"id": 83,
+"kind": "local",
+"parameters": {
+&"name": "image"
+},
+"position": Vector2(8400, 1020)
+}, {
+"id": 84,
+"kind": "constant",
+"parameters": {
+&"value": Vector2i(-128, -128)
+},
+"position": Vector2(8400, 850)
+}, {
+"id": 85,
+"kind": "get",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(8400, 680)
+}, {
+"id": 86,
+"kind": "constant",
+"parameters": {
+&"value": "heights"
+},
+"position": Vector2(8400, 510)
+}, {
+"id": 87,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Dictionary",
+&"method": "get"
+},
+"position": Vector2(8400, 340)
+}, {
+"id": 88,
+"kind": "constant",
+"parameters": {
+&"value": null
+},
+"position": Vector2(8400, 170)
+}, {
+"id": 89,
+"kind": "call_method",
+"parameters": {
+&"class": "Ground3D",
+&"method": "import_height_image"
+},
+"position": Vector2(8400, 0)
+}, {
+"id": 90,
+"kind": "call_function",
+"parameters": {
+&"function": "flatten"
+},
+"position": Vector2(8700, 0)
+}],
+"wires": [[1, 0, 3, 0], [3, 1, 4, 1], [3, 0, 4, 0], [5, 0, 7, 0], [6, 0, 7, 1], [8, 0, 9, 1], [7, 0, 9, 2], [4, 0, 9, 0], [10, 0, 12, 0], [11, 0, 12, 1], [13, 0, 14, 1], [12, 0, 14, 2], [9, 0, 14, 0], [14, 0, 16, 0], [16, 1, 17, 1], [16, 0, 17, 0], [19, 0, 20, 1], [18, 0, 20, 2], [17, 0, 20, 0], [21, 0, 22, 0], [22, 0, 23, 1], [20, 0, 23, 0], [23, 0, 24, 0], [25, 0, 27, 0], [26, 0, 27, 1], [27, 0, 29, 0], [28, 0, 29, 1], [29, 0, 30, 1], [24, 0, 30, 0], [31, 0, 33, 0], [32, 0, 33, 1], [33, 0, 34, 1], [30, 0, 34, 0], [34, 0, 36, 0], [36, 1, 37, 1], [36, 0, 37, 0], [38, 0, 39, 0], [40, 0, 41, 1], [39, 0, 41, 2], [37, 0, 41, 0], [42, 0, 43, 0], [44, 0, 45, 1], [43, 1, 45, 2], [41, 0, 45, 0], [46, 0, 48, 1], [47, 0, 48, 2], [45, 0, 48, 0], [24, 1, 50, 0], [50, 1, 51, 1], [50, 0, 51, 0], [52, 0, 53, 1], [1, 1, 53, 2], [51, 0, 53, 0], [55, 0, 56, 1], [54, 0, 56, 2], [53, 0, 56, 0], [58, 0, 59, 1], [57, 0, 59, 2], [56, 0, 59, 0], [60, 0, 62, 2], [61, 0, 62, 3], [59, 0, 62, 0], [63, 0, 66, 0], [64, 0, 66, 1], [65, 0, 66, 2], [66, 0, 67, 1], [62, 0, 67, 0], [68, 0, 69, 0], [69, 0, 70, 1], [67, 0, 70, 0], [70, 0, 72, 0], [72, 1, 73, 1], [72, 0, 73, 0], [79, 0, 80, 0], [74, 0, 81, 1], [75, 0, 81, 2], [76, 0, 81, 3], [77, 0, 81, 4], [78, 0, 81, 5], [80, 0, 81, 6], [73, 0, 81, 0], [85, 0, 87, 0], [86, 0, 87, 1], [82, 0, 89, 1], [83, 0, 89, 2], [84, 0, 89, 3], [87, 0, 89, 4], [88, 0, 89, 5], [81, 0, 89, 0], [89, 0, 90, 0]]
+}, {
+"frames": [],
+"name": "flatten",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "GroundStroke"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 3,
+"kind": "new",
+"parameters": {
+&"class": "GroundStroke"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "stroke"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 5,
+"kind": "constant",
+"parameters": {
+&"value": 3
+},
+"position": Vector2(900, 340)
+}, {
+"id": 6,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 7,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "mode"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 8,
+"kind": "constant",
+"parameters": {
+&"value": 1.0
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 9,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 10,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "strength"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": 0.3
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 12,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 13,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "falloff"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 14,
+"kind": "get",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 15,
+"kind": "constant",
+"parameters": {
+&"value": "flat"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 16,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Dictionary",
+&"method": "get"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 17,
+"kind": "each",
+"parameters": {},
+"position": Vector2(1800, 0)
+}, {
+"id": 18,
+"kind": "set_local",
+"parameters": {
+&"name": "item"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 19,
+"kind": "local",
+"parameters": {
+&"name": "item"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 20,
+"kind": "set_local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 21,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(2700, 680)
+}, {
+"id": 22,
+"kind": "constant",
+"parameters": {
+&"value": 2
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 23,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 24,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 25,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "radius"
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 26,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(3000, 680)
+}, {
+"id": 27,
+"kind": "constant",
+"parameters": {
+&"value": 3
+},
+"position": Vector2(3000, 510)
+}, {
+"id": 28,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 29,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 30,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "height"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 31,
+"kind": "get",
+"parameters": {
+&"name": "ground"
+},
+"position": Vector2(3300, 1700)
+}, {
+"id": 32,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(3300, 1530)
+}, {
+"id": 33,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(3300, 1360)
+}, {
+"id": 34,
+"kind": "constant",
+"parameters": {
+&"value": 0
+},
+"position": Vector2(3300, 1190)
+}, {
+"id": 35,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3300, 1020)
+}, {
+"id": 36,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(3300, 850)
+}, {
+"id": 37,
+"kind": "constant",
+"parameters": {
+&"value": 1
+},
+"position": Vector2(3300, 680)
+}, {
+"id": 38,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 39,
+"kind": "compose",
+"parameters": {
+&"type": "Vector2",
+&"pins": 2
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 40,
+"kind": "local",
+"parameters": {
+&"name": "stroke"
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 41,
+"kind": "call_method",
+"parameters": {
+&"class": "Ground3D",
+&"method": "apply_brush"
+},
+"position": Vector2(3300, 0)
+}],
+"wires": [[1, 0, 3, 0], [3, 1, 4, 1], [3, 0, 4, 0], [6, 0, 7, 1], [5, 0, 7, 2], [4, 0, 7, 0], [9, 0, 10, 1], [8, 0, 10, 2], [7, 0, 10, 0], [12, 0, 13, 1], [11, 0, 13, 2], [10, 0, 13, 0], [14, 0, 16, 0], [15, 0, 16, 1], [16, 0, 17, 1], [13, 0, 17, 0], [17, 2, 18, 1], [17, 0, 18, 0], [19, 0, 20, 1], [18, 0, 20, 0], [21, 0, 23, 0], [22, 0, 23, 1], [24, 0, 25, 1], [23, 0, 25, 2], [20, 0, 25, 0], [26, 0, 28, 0], [27, 0, 28, 1], [29, 0, 30, 1], [28, 0, 30, 2], [25, 0, 30, 0], [33, 0, 35, 0], [34, 0, 35, 1], [36, 0, 38, 0], [37, 0, 38, 1], [35, 0, 39, 0], [38, 0, 39, 1], [31, 0, 41, 1], [32, 0, 41, 2], [39, 0, 41, 3], [40, 0, 41, 4], [30, 0, 41, 0]]
+}, {
+"frames": [],
+"name": "paint",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "GroundStroke"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 3,
+"kind": "new",
+"parameters": {
+&"class": "GroundStroke"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "stroke"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 5,
+"kind": "constant",
+"parameters": {
+&"value": 1.0
+},
+"position": Vector2(900, 340)
+}, {
+"id": 6,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 7,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "strength"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 8,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 9,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 10,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "falloff"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": 8
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 12,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 13,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "mode"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 14,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 15,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 16,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "erase"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 17,
+"kind": "constant",
+"parameters": {
+&"value": 400.0
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 18,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 19,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "radius"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 20,
+"kind": "get",
+"parameters": {
+&"name": "ground"
+},
+"position": Vector2(2400, 1020)
+}, {
+"id": 21,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(2400, 850)
+}, {
+"id": 22,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(2400, 680)
+}, {
+"id": 23,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(2400, 510)
+}, {
+"id": 24,
+"kind": "compose",
+"parameters": {
+&"type": "Vector2",
+&"pins": 2
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 25,
+"kind": "local",
+"parameters": {
+&"name": "stroke"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 26,
+"kind": "call_method",
+"parameters": {
+&"class": "Ground3D",
+&"method": "apply_brush"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 27,
+"kind": "get",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 28,
+"kind": "constant",
+"parameters": {
+&"value": "paint"
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 29,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Dictionary",
+&"method": "get"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 30,
+"kind": "each",
+"parameters": {},
+"position": Vector2(2700, 0)
+}, {
+"id": 31,
+"kind": "set_local",
+"parameters": {
+&"name": "item"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 32,
+"kind": "local",
+"parameters": {
+&"name": "item"
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 33,
+"kind": "set_local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 34,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(3600, 680)
+}, {
+"id": 35,
+"kind": "constant",
+"parameters": {
+&"value": 3
+},
+"position": Vector2(3600, 510)
+}, {
+"id": 36,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3600, 340)
+}, {
+"id": 37,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 38,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "radius"
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 39,
+"kind": "constant",
+"parameters": {
+&"value": 8
+},
+"position": Vector2(3900, 340)
+}, {
+"id": 40,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 41,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "mode"
+},
+"position": Vector2(3900, 0)
+}, {
+"id": 42,
+"kind": "constant",
+"parameters": {
+&"value": true
+},
+"position": Vector2(4200, 340)
+}, {
+"id": 43,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(4200, 170)
+}, {
+"id": 44,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "erase"
+},
+"position": Vector2(4200, 0)
+}, {
+"id": 45,
+"kind": "get",
+"parameters": {
+&"name": "ground"
+},
+"position": Vector2(4500, 1700)
+}, {
+"id": 46,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(4500, 1530)
+}, {
+"id": 47,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(4500, 1360)
+}, {
+"id": 48,
+"kind": "constant",
+"parameters": {
+&"value": 1
+},
+"position": Vector2(4500, 1190)
+}, {
+"id": 49,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(4500, 1020)
+}, {
+"id": 50,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(4500, 850)
+}, {
+"id": 51,
+"kind": "constant",
+"parameters": {
+&"value": 2
+},
+"position": Vector2(4500, 680)
+}, {
+"id": 52,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(4500, 510)
+}, {
+"id": 53,
+"kind": "compose",
+"parameters": {
+&"type": "Vector2",
+&"pins": 2
+},
+"position": Vector2(4500, 340)
+}, {
+"id": 54,
+"kind": "local",
+"parameters": {
+&"name": "stroke"
+},
+"position": Vector2(4500, 170)
+}, {
+"id": 55,
+"kind": "call_method",
+"parameters": {
+&"class": "Ground3D",
+&"method": "apply_brush"
+},
+"position": Vector2(4500, 0)
+}, {
+"id": 56,
+"kind": "constant",
+"parameters": {
+&"value": 5
+},
+"position": Vector2(4800, 340)
+}, {
+"id": 57,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(4800, 170)
+}, {
+"id": 58,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "mode"
+},
+"position": Vector2(4800, 0)
+}, {
+"id": 59,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(5100, 680)
+}, {
+"id": 60,
+"kind": "constant",
+"parameters": {
+&"value": 0
+},
+"position": Vector2(5100, 510)
+}, {
+"id": 61,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(5100, 340)
+}, {
+"id": 62,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(5100, 170)
+}, {
+"id": 63,
+"kind": "set_property",
+"parameters": {
+&"class": "GroundBrush",
+&"property": "texture_id"
+},
+"position": Vector2(5100, 0)
+}, {
+"id": 64,
+"kind": "get",
+"parameters": {
+&"name": "ground"
+},
+"position": Vector2(5400, 1700)
+}, {
+"id": 65,
+"kind": "get",
+"parameters": {
+&"name": "brush"
+},
+"position": Vector2(5400, 1530)
+}, {
+"id": 66,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(5400, 1360)
+}, {
+"id": 67,
+"kind": "constant",
+"parameters": {
+&"value": 1
+},
+"position": Vector2(5400, 1190)
+}, {
+"id": 68,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(5400, 1020)
+}, {
+"id": 69,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(5400, 850)
+}, {
+"id": 70,
+"kind": "constant",
+"parameters": {
+&"value": 2
+},
+"position": Vector2(5400, 680)
+}, {
+"id": 71,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(5400, 510)
+}, {
+"id": 72,
+"kind": "compose",
+"parameters": {
+&"type": "Vector2",
+&"pins": 2
+},
+"position": Vector2(5400, 340)
+}, {
+"id": 73,
+"kind": "local",
+"parameters": {
+&"name": "stroke"
+},
+"position": Vector2(5400, 170)
+}, {
+"id": 74,
+"kind": "call_method",
+"parameters": {
+&"class": "Ground3D",
+&"method": "apply_brush"
+},
+"position": Vector2(5400, 0)
+}],
+"wires": [[1, 0, 3, 0], [3, 1, 4, 1], [3, 0, 4, 0], [6, 0, 7, 1], [5, 0, 7, 2], [4, 0, 7, 0], [9, 0, 10, 1], [8, 0, 10, 2], [7, 0, 10, 0], [12, 0, 13, 1], [11, 0, 13, 2], [10, 0, 13, 0], [15, 0, 16, 1], [14, 0, 16, 2], [13, 0, 16, 0], [18, 0, 19, 1], [17, 0, 19, 2], [16, 0, 19, 0], [22, 0, 24, 0], [23, 0, 24, 1], [20, 0, 26, 1], [21, 0, 26, 2], [24, 0, 26, 3], [25, 0, 26, 4], [19, 0, 26, 0], [27, 0, 29, 0], [28, 0, 29, 1], [29, 0, 30, 1], [26, 0, 30, 0], [30, 2, 31, 1], [30, 0, 31, 0], [32, 0, 33, 1], [31, 0, 33, 0], [34, 0, 36, 0], [35, 0, 36, 1], [37, 0, 38, 1], [36, 0, 38, 2], [33, 0, 38, 0], [40, 0, 41, 1], [39, 0, 41, 2], [38, 0, 41, 0], [43, 0, 44, 1], [42, 0, 44, 2], [41, 0, 44, 0], [47, 0, 49, 0], [48, 0, 49, 1], [50, 0, 52, 0], [51, 0, 52, 1], [49, 0, 53, 0], [52, 0, 53, 1], [45, 0, 55, 1], [46, 0, 55, 2], [53, 0, 55, 3], [54, 0, 55, 4], [44, 0, 55, 0], [57, 0, 58, 1], [56, 0, 58, 2], [55, 0, 58, 0], [59, 0, 61, 0], [60, 0, 61, 1], [62, 0, 63, 1], [61, 0, 63, 2], [58, 0, 63, 0], [66, 0, 68, 0], [67, 0, 68, 1], [69, 0, 71, 0], [70, 0, 71, 1], [68, 0, 72, 0], [71, 0, 72, 1], [64, 0, 74, 1], [65, 0, 74, 2], [72, 0, 74, 3], [73, 0, 74, 4], [63, 0, 74, 0]]
+}, {
+"frames": [],
+"name": "grow",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(300, 510)
+}, {
+"id": 3,
+"kind": "constant",
+"parameters": {
+&"value": "scatter"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 4,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Dictionary",
+&"method": "get"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 5,
+"kind": "each",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 6,
+"kind": "set_local",
+"parameters": {
+&"name": "item"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 7,
+"kind": "local",
+"parameters": {
+&"name": "item"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 8,
+"kind": "set_local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 9,
+"kind": "get",
+"parameters": {
+&"name": "ground"
+},
+"position": Vector2(1200, 3910)
+}, {
+"id": 10,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(1200, 3740)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": 0
+},
+"position": Vector2(1200, 3570)
+}, {
+"id": 12,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1200, 3400)
+}, {
+"id": 13,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(1200, 3230)
+}, {
+"id": 14,
+"kind": "constant",
+"parameters": {
+&"value": 1
+},
+"position": Vector2(1200, 3060)
+}, {
+"id": 15,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1200, 2890)
+}, {
+"id": 16,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(1200, 2720)
+}, {
+"id": 17,
+"kind": "constant",
+"parameters": {
+&"value": 2
+},
+"position": Vector2(1200, 2550)
+}, {
+"id": 18,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1200, 2380)
+}, {
+"id": 19,
+"kind": "compose",
+"parameters": {
+&"type": "Vector2",
+&"pins": 2
+},
+"position": Vector2(1200, 2210)
+}, {
+"id": 20,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(1200, 2040)
+}, {
+"id": 21,
+"kind": "constant",
+"parameters": {
+&"value": 3
+},
+"position": Vector2(1200, 1870)
+}, {
+"id": 22,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1200, 1700)
+}, {
+"id": 23,
+"kind": "get",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(1200, 1530)
+}, {
+"id": 24,
+"kind": "constant",
+"parameters": {
+&"value": "seed"
+},
+"position": Vector2(1200, 1360)
+}, {
+"id": 25,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Dictionary",
+&"method": "get"
+},
+"position": Vector2(1200, 1190)
+}, {
+"id": 26,
+"kind": "local",
+"parameters": {
+&"name": "row"
+},
+"position": Vector2(1200, 1020)
+}, {
+"id": 27,
+"kind": "constant",
+"parameters": {
+&"value": 0
+},
+"position": Vector2(1200, 850)
+}, {
+"id": 28,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1200, 680)
+}, {
+"id": 29,
+"kind": "constant",
+"parameters": {
+&"value": 101
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 30,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 31,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 32,
+"kind": "call_method",
+"parameters": {
+&"class": "Ground3D",
+&"method": "scatter"
+},
+"position": Vector2(1200, 0)
+}],
+"wires": [[2, 0, 4, 0], [3, 0, 4, 1], [4, 0, 5, 1], [1, 0, 5, 0], [5, 2, 6, 1], [5, 0, 6, 0], [7, 0, 8, 1], [6, 0, 8, 0], [10, 0, 12, 0], [11, 0, 12, 1], [13, 0, 15, 0], [14, 0, 15, 1], [16, 0, 18, 0], [17, 0, 18, 1], [15, 0, 19, 0], [18, 0, 19, 1], [20, 0, 22, 0], [21, 0, 22, 1], [23, 0, 25, 0], [24, 0, 25, 1], [26, 0, 28, 0], [27, 0, 28, 1], [28, 0, 30, 0], [29, 0, 30, 1], [25, 0, 31, 0], [30, 0, 31, 1], [9, 0, 32, 1], [12, 0, 32, 2], [19, 0, 32, 3], [22, 0, 32, 4], [31, 0, 32, 5], [8, 0, 32, 0]]
+}, {
+"frames": [],
+"name": "above",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "point",
+&"type": 9
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "ground"
+},
+"position": Vector2(300, 850)
+}, {
+"id": 3,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(300, 680)
+}, {
+"id": 4,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(300, 510)
+}, {
+"id": 5,
+"kind": "compose",
+"parameters": {
+&"type": "Vector2",
+&"pins": 2
+},
+"position": Vector2(300, 340)
+}, {
+"id": 6,
+"kind": "query_method",
+"parameters": {
+&"class": "Ground3D",
+&"method": "get_height_at"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 7,
+"kind": "set_local",
+"parameters": {
+&"name": "height"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 8,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 9,
+"kind": "local",
+"parameters": {
+&"name": "height"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 10,
+"kind": "local",
+"parameters": {
+&"name": "height"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 11,
+"kind": "operator",
+"parameters": {
+&"operator": "!="
+},
+"position": Vector2(900, 170)
+}, {
+"id": 12,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 13,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 14,
+"kind": "set_local",
+"parameters": {
+&"name": "height"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 15,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(1500, 1530)
+}, {
+"id": 16,
+"kind": "local",
+"parameters": {
+&"name": "height"
+},
+"position": Vector2(1500, 1360)
+}, {
+"id": 17,
+"kind": "get",
+"parameters": {
+&"name": "settings"
+},
+"position": Vector2(1500, 1190)
+}, {
+"id": 18,
+"kind": "constant",
+"parameters": {
+&"value": "water"
+},
+"position": Vector2(1500, 1020)
+}, {
+"id": 19,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Dictionary",
+&"method": "get"
+},
+"position": Vector2(1500, 850)
+}, {
+"id": 20,
+"kind": "query_utility",
+"parameters": {
+&"function": "maxf"
+},
+"position": Vector2(1500, 680)
+}, {
+"id": 21,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 22,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 23,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 24,
+"kind": "return",
+"parameters": {},
+"position": Vector2(1500, 0)
+}],
+"wires": [[1, 1, 3, 0], [1, 1, 4, 0], [3, 0, 5, 0], [4, 2, 5, 1], [2, 0, 6, 0], [5, 0, 6, 1], [6, 0, 7, 1], [1, 0, 7, 0], [7, 0, 8, 0], [9, 0, 11, 0], [10, 0, 11, 1], [11, 0, 12, 1], [8, 0, 12, 0], [13, 0, 14, 1], [12, 0, 14, 0], [17, 0, 19, 0], [18, 0, 19, 1], [16, 0, 20, 0], [19, 0, 20, 1], [15, 0, 22, 0], [20, 0, 22, 1], [21, 0, 22, 2], [1, 1, 23, 0], [22, 0, 23, 1], [23, 0, 24, 1], [8, 1, 24, 0]]
+}, {
+"frames": [],
+"name": "fingerprint",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "ground"
+},
+"position": Vector2(300, 510)
+}, {
+"id": 3,
+"kind": "constant",
+"parameters": {
+&"value": Rect2i(-128, -128, 256, 256)
+},
+"position": Vector2(300, 340)
+}, {
+"id": 4,
+"kind": "query_method",
+"parameters": {
+&"class": "Ground3D",
+&"method": "get_height_image"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 5,
+"kind": "set_local",
+"parameters": {
+&"name": "image"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 6,
+"kind": "local",
+"parameters": {
+&"name": "image"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 7,
+"kind": "query_method",
+"parameters": {
+&"class": "Image",
+&"method": "get_data"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 8,
+"kind": "set_local",
+"parameters": {
+&"name": "data"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 9,
+"kind": "local",
+"parameters": {
+&"name": "data"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 10,
+"kind": "query_builtin",
+"parameters": {
+&"type": "PackedByteArray",
+&"method": "hex_encode"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 11,
+"kind": "set_local",
+"parameters": {
+&"name": "text"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 12,
+"kind": "local",
+"parameters": {
+&"name": "text"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 13,
+"kind": "query_builtin",
+"parameters": {
+&"type": "String",
+&"method": "md5_text"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 14,
+"kind": "return",
+"parameters": {},
+"position": Vector2(1200, 0)
+}],
+"wires": [[2, 0, 4, 0], [3, 0, 4, 1], [4, 0, 5, 1], [1, 0, 5, 0], [6, 0, 7, 0], [7, 0, 8, 1], [5, 0, 8, 0], [9, 0, 10, 0], [10, 0, 11, 1], [8, 0, 11, 0], [12, 0, 13, 0], [13, 0, 14, 1], [11, 0, 14, 0]]
+}]
+variables = [{
+"default": null,
+"exported": false,
+"name": "ground",
+"type": 24
+}, {
+"default": {},
+"exported": false,
+"name": "settings",
+"type": 27
+}, {
+"default": null,
+"exported": false,
+"name": "brush",
+"type": 24
+}]
+base_type = &"Entity3D"

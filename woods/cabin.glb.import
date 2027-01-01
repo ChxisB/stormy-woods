@@ -1,0 +1,109 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="Prefab"
+uid="uid://nm7d4k5ngs40"
+path="res://.orblit/imported/cabin.glb-5cd3add43ff2c9272d6768acc3141621.oscnb"
+
+[deps]
+
+source_file="res://woods/cabin.glb"
+dest_files=["res://.orblit/imported/cabin.glb-5cd3add43ff2c9272d6768acc3141621.oscnb"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"bone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://woods/bone.ores",
+"use_external/path": "res://woods/bone.ores"
+},
+"chinking": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://woods/chinking.ores",
+"use_external/path": "res://woods/chinking.ores"
+},
+"deadwood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://kit/materials/deadwood.ores",
+"use_external/path": "res://kit/materials/deadwood.ores"
+},
+"endgrain": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://kit/materials/endgrain.ores",
+"use_external/path": "res://kit/materials/endgrain.ores"
+},
+"glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://woods/glass.ores",
+"use_external/path": "res://woods/glass.ores"
+},
+"moss": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://kit/materials/moss.ores",
+"use_external/path": "res://kit/materials/moss.ores"
+},
+"moss_sheet": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://woods/moss_sheet.ores",
+"use_external/path": "res://woods/moss_sheet.ores"
+},
+"planks": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://kit/materials/planks.ores",
+"use_external/path": "res://kit/materials/planks.ores"
+},
+"rock": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://kit/materials/rock.ores",
+"use_external/path": "res://kit/materials/rock.ores"
+},
+"rust": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://kit/materials/rust.ores",
+"use_external/path": "res://kit/materials/rust.ores"
+},
+"timber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://kit/materials/timber.ores",
+"use_external/path": "res://kit/materials/timber.ores"
+},
+"timber_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://kit/materials/timber_dark.ores",
+"use_external/path": "res://kit/materials/timber_dark.ores"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=0

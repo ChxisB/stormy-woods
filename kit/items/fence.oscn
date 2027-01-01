@@ -1,0 +1,15 @@
+[orb_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://kit/meshes/fence.ores" id="e1"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(3.21508, 1.15294, 0.803193)
+
+[node name="fence" type="StaticBody3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("s1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.037711, 0.554716, 0.240283)

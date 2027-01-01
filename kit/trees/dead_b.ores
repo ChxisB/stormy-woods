@@ -1,0 +1,16 @@
+[orb_resource type="TreeMesh3D" format=3]
+
+[ext_resource type="Material" path="res://kit/materials/trunk_dead_b.ores" id="1_y1owm"]
+
+[resource]
+seed = 17
+trunk_height = 6.0
+trunk_radius = 0.22
+trunk_material = ExtResource("1_y1owm")
+branch_length_ratio = 0.55
+spread = 68.0
+droop = 0.18
+wobble = 0.35
+taper = 0.1
+radial_segments = 7
+leaves_enabled = false

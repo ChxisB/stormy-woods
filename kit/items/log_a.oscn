@@ -1,0 +1,16 @@
+[orb_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://kit/meshes/log_a.ores" id="e1"]
+
+[sub_resource type="CylinderShape3D" id="s1"]
+radius = 0.421415
+height = 3.224
+
+[node name="log_a" type="StaticBody3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("s1")
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.389221, 0.031151)

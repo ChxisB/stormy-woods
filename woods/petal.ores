@@ -1,0 +1,10 @@
+[orb_resource type="StandardMaterial3D" format=3]
+
+
+[resource]
+albedo_color = Color(0.72, 0.78, 0.7, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.35, 0.45, 0.4, 1)
+emission_energy_multiplier = 0.12
+cull_mode = 2

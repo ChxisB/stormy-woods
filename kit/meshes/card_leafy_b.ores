@@ -1,0 +1,35 @@
+[orb_resource type="ArrayMesh" format=4]
+
+[ext_resource type="Material" path="res://kit/materials/card_leafy_b.ores" id="1_q2cnb"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_syhpl"]
+_surfaces = [{
+"aabb": AABB(-5.07, 0, -5.07, 10.14, 8.19, 10.14),
+"format": 34896613377,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0A"),
+"name": "card_leafy_b",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AAAAAP9/AAD//////38AAP//AAD/fwAAAAD///9/AAD/fwAAAAAAAP9//////wAA/38AAP//AAD/f///AAAAAP//AAD/fwAAAAD///9/AAAAAAAA/38AAP//////fwAA/38AAP//AAD/f///AAAAAP9/AAAAAAAA/3//////AAA=")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "card_leafy_b_card_leafy_b"
+_surfaces = [{
+"aabb": AABB(-5.07, 0, -5.07, 10.14, 8.19, 10.14),
+"attribute_data": PackedByteArray("AAD///9/AAD/f///AAAAAP9//////wAA//////9/AAAAAP///38AAP9///8AAAAA/3//////AAD//////38AAA=="),
+"format": 34896613399,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0A"),
+"material": ExtResource("1_q2cnb"),
+"name": "card_leafy_b",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AAAAAP9/G63//////38brf//AAD/fxutAAD///9/G63/fwAAAABoy/9//////2jL/38AAP//aMv/f///AABoy///AAD/f///AAD///9///8AAAAA/3//////////f////38AAP//aMv/f///AABoy/9/AAAAAGjL/3//////aMv///9/////f////3////9/YKM9uWCjPblgoz25YKM9uf9/Gs//fxrP/38az/9/Gs/AxmAjwMZgI8DGYCPAxmAj")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_syhpl")

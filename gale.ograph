@@ -1,0 +1,1203 @@
+[orb_resource type="GraphScript" format=3]
+
+[resource]
+functions = [{
+"frames": [],
+"name": "blow",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "glare",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "get_viewport"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "set_local",
+"parameters": {
+&"name": "view"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "local",
+"parameters": {
+&"name": "view"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 5,
+"kind": "query_method",
+"parameters": {
+&"class": "Viewport",
+&"method": "get_camera_3d"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 6,
+"kind": "set_local",
+"parameters": {
+&"name": "camera"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 7,
+"kind": "local",
+"parameters": {
+&"name": "camera"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 8,
+"kind": "get_property",
+"parameters": {
+&"class": "Camera3D",
+&"property": "global_position"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 9,
+"kind": "set_local",
+"parameters": {
+&"name": "eye"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 10,
+"kind": "constant",
+"parameters": {
+&"value": "../Wind"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": "Wind3D"
+},
+"position": Vector2(0, 510)
+}, {
+"id": 12,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(1200, 170)
+}, {
+"id": 13,
+"kind": "set_local",
+"parameters": {
+&"name": "wind"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 14,
+"kind": "local",
+"parameters": {
+&"name": "wind"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 15,
+"kind": "local",
+"parameters": {
+&"name": "eye"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 16,
+"kind": "query_method",
+"parameters": {
+&"class": "Wind3D",
+&"method": "get_wind_at"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 17,
+"kind": "set_local",
+"parameters": {
+&"name": "blown"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 18,
+"kind": "local",
+"parameters": {
+&"name": "eye"
+},
+"position": Vector2(1800, 3060)
+}, {
+"id": 19,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(1800, 2890)
+}, {
+"id": 20,
+"kind": "query_utility",
+"parameters": {
+&"function": "absf"
+},
+"position": Vector2(1800, 2720)
+}, {
+"id": 21,
+"kind": "constant",
+"parameters": {
+&"value": 2.7
+},
+"position": Vector2(1800, 2550)
+}, {
+"id": 22,
+"kind": "operator",
+"parameters": {
+&"operator": ">"
+},
+"position": Vector2(1800, 2380)
+}, {
+"id": 23,
+"kind": "local",
+"parameters": {
+&"name": "eye"
+},
+"position": Vector2(1800, 2210)
+}, {
+"id": 24,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(1800, 2040)
+}, {
+"id": 25,
+"kind": "query_utility",
+"parameters": {
+&"function": "absf"
+},
+"position": Vector2(1800, 1870)
+}, {
+"id": 26,
+"kind": "constant",
+"parameters": {
+&"value": 2.9
+},
+"position": Vector2(1800, 1700)
+}, {
+"id": 27,
+"kind": "operator",
+"parameters": {
+&"operator": ">"
+},
+"position": Vector2(1800, 1530)
+}, {
+"id": 28,
+"kind": "local",
+"parameters": {
+&"name": "eye"
+},
+"position": Vector2(1800, 1360)
+}, {
+"id": 29,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(1800, 1190)
+}, {
+"id": 30,
+"kind": "constant",
+"parameters": {
+&"value": 3.2
+},
+"position": Vector2(1800, 1020)
+}, {
+"id": 31,
+"kind": "operator",
+"parameters": {
+&"operator": ">"
+},
+"position": Vector2(1800, 850)
+}, {
+"id": 32,
+"kind": "constant",
+"parameters": {
+&"value": true
+},
+"position": Vector2(1800, 680)
+}, {
+"id": 33,
+"kind": "select",
+"parameters": {},
+"position": Vector2(1800, 510)
+}, {
+"id": 34,
+"kind": "constant",
+"parameters": {
+&"value": true
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 35,
+"kind": "select",
+"parameters": {},
+"position": Vector2(1800, 170)
+}, {
+"id": 36,
+"kind": "set_local",
+"parameters": {
+&"name": "outside"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 37,
+"kind": "constant",
+"parameters": {
+&"value": "Leaves"
+},
+"position": Vector2(2100, 2720)
+}, {
+"id": 38,
+"kind": "constant",
+"parameters": {
+&"value": "GPUParticles3D"
+},
+"position": Vector2(0, 340)
+}, {
+"id": 39,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(2100, 2550)
+}, {
+"id": 40,
+"kind": "local",
+"parameters": {
+&"name": "blown"
+},
+"position": Vector2(2100, 2380)
+}, {
+"id": 41,
+"kind": "local",
+"parameters": {
+&"name": "eye"
+},
+"position": Vector2(2100, 2210)
+}, {
+"id": 42,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(2100, 2040)
+}, {
+"id": 43,
+"kind": "constant",
+"parameters": {
+&"value": 0.5
+},
+"position": Vector2(2100, 1870)
+}, {
+"id": 44,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(2100, 1700)
+}, {
+"id": 45,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(2100, 1530)
+}, {
+"id": 46,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(2100, 1360)
+}, {
+"id": 47,
+"kind": "local",
+"parameters": {
+&"name": "outside"
+},
+"position": Vector2(2100, 1190)
+}, {
+"id": 48,
+"kind": "local",
+"parameters": {
+&"name": "eye"
+},
+"position": Vector2(2100, 1020)
+}, {
+"id": 49,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(2100, 850)
+}, {
+"id": 50,
+"kind": "constant",
+"parameters": {
+&"value": 9.0
+},
+"position": Vector2(2100, 680)
+}, {
+"id": 51,
+"kind": "operator",
+"parameters": {
+&"operator": "<"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 52,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 53,
+"kind": "select",
+"parameters": {},
+"position": Vector2(2100, 170)
+}, {
+"id": 54,
+"kind": "call_function",
+"parameters": {
+&"function": "carry",
+&"pins": 4
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 55,
+"kind": "constant",
+"parameters": {
+&"value": "Spray"
+},
+"position": Vector2(2400, 1700)
+}, {
+"id": 56,
+"kind": "constant",
+"parameters": {
+&"value": "GPUParticles3D"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 57,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(2400, 1530)
+}, {
+"id": 58,
+"kind": "local",
+"parameters": {
+&"name": "blown"
+},
+"position": Vector2(2400, 1360)
+}, {
+"id": 59,
+"kind": "local",
+"parameters": {
+&"name": "eye"
+},
+"position": Vector2(2400, 1190)
+}, {
+"id": 60,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(2400, 1020)
+}, {
+"id": 61,
+"kind": "constant",
+"parameters": {
+&"value": 0.4
+},
+"position": Vector2(2400, 850)
+}, {
+"id": 62,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(2400, 680)
+}, {
+"id": 63,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(2400, 510)
+}, {
+"id": 64,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 65,
+"kind": "local",
+"parameters": {
+&"name": "outside"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 66,
+"kind": "call_function",
+"parameters": {
+&"function": "carry",
+&"pins": 4
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 67,
+"kind": "local",
+"parameters": {
+&"name": "eye"
+},
+"position": Vector2(2700, 1870)
+}, {
+"id": 68,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(2700, 1700)
+}, {
+"id": 69,
+"kind": "constant",
+"parameters": {
+&"value": 6.0
+},
+"position": Vector2(2700, 1530)
+}, {
+"id": 70,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(2700, 1360)
+}, {
+"id": 71,
+"kind": "constant",
+"parameters": {
+&"value": 14.0
+},
+"position": Vector2(2700, 1190)
+}, {
+"id": 72,
+"kind": "operator",
+"parameters": {
+&"operator": "/"
+},
+"position": Vector2(2700, 1020)
+}, {
+"id": 73,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(2700, 850)
+}, {
+"id": 74,
+"kind": "constant",
+"parameters": {
+&"value": 1.0
+},
+"position": Vector2(2700, 680)
+}, {
+"id": 75,
+"kind": "query_utility",
+"parameters": {
+&"function": "clampf"
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 76,
+"kind": "constant",
+"parameters": {
+&"value": 0.3
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 77,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 78,
+"kind": "call_function",
+"parameters": {
+&"function": "colour_rain",
+&"pins": 2
+},
+"position": Vector2(2700, 0)
+}],
+"wires": [[2, 0, 3, 1], [1, 0, 3, 0], [4, 0, 5, 0], [5, 0, 6, 1], [3, 0, 6, 0], [7, 0, 8, 0], [8, 0, 9, 1], [6, 0, 9, 0], [10, 0, 12, 0], [12, 0, 13, 1], [9, 0, 13, 0], [14, 0, 16, 0], [15, 0, 16, 1], [16, 0, 17, 1], [13, 0, 17, 0], [18, 0, 19, 0], [19, 0, 20, 0], [20, 0, 22, 0], [21, 0, 22, 1], [23, 0, 24, 0], [24, 2, 25, 0], [25, 0, 27, 0], [26, 0, 27, 1], [28, 0, 29, 0], [29, 1, 31, 0], [30, 0, 31, 1], [27, 0, 33, 0], [32, 0, 33, 1], [31, 0, 33, 2], [22, 0, 35, 0], [34, 0, 35, 1], [33, 0, 35, 2], [35, 0, 36, 1], [17, 0, 36, 0], [37, 0, 39, 0], [42, 0, 45, 0], [43, 0, 45, 1], [44, 0, 45, 2], [41, 0, 46, 0], [45, 0, 46, 1], [48, 0, 49, 0], [49, 1, 51, 0], [50, 0, 51, 1], [47, 0, 53, 0], [51, 0, 53, 1], [52, 0, 53, 2], [39, 0, 54, 2], [40, 0, 54, 3], [46, 0, 54, 4], [53, 0, 54, 5], [36, 0, 54, 0], [55, 0, 57, 0], [60, 0, 63, 0], [61, 0, 63, 1], [62, 0, 63, 2], [59, 0, 64, 0], [63, 0, 64, 1], [57, 0, 66, 2], [58, 0, 66, 3], [64, 0, 66, 4], [65, 0, 66, 5], [54, 0, 66, 0], [67, 0, 68, 0], [68, 1, 70, 0], [69, 0, 70, 1], [70, 0, 72, 0], [71, 0, 72, 1], [72, 0, 75, 0], [73, 0, 75, 1], [74, 0, 75, 2], [75, 0, 77, 0], [76, 0, 77, 1], [1, 1, 78, 2], [77, 0, 78, 3], [66, 0, 78, 0]]
+}, {
+"frames": [],
+"name": "carry",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "particles",
+&"type": 24
+}, {
+&"name": "blown",
+&"type": 9
+}, {
+&"name": "at",
+&"type": 9
+}, {
+&"name": "outside",
+&"type": 1
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "set_property",
+"parameters": {
+&"class": "GPUParticles3D",
+&"property": "visible"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 3,
+"kind": "set_property",
+"parameters": {
+&"class": "GPUParticles3D",
+&"property": "global_position"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 4,
+"kind": "get_property",
+"parameters": {
+&"class": "GPUParticles3D",
+&"property": "process_material"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 5,
+"kind": "set_local",
+"parameters": {
+&"name": "motion"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 6,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "length"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 7,
+"kind": "set_local",
+"parameters": {
+&"name": "speed"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 8,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "normalized"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 9,
+"kind": "local",
+"parameters": {
+&"name": "motion"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 10,
+"kind": "set_property",
+"parameters": {
+&"class": "ParticleProcessMaterial",
+&"property": "direction"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 11,
+"kind": "local",
+"parameters": {
+&"name": "speed"
+},
+"position": Vector2(1800, 680)
+}, {
+"id": 12,
+"kind": "constant",
+"parameters": {
+&"value": 0.4
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 13,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 14,
+"kind": "local",
+"parameters": {
+&"name": "motion"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 15,
+"kind": "set_property",
+"parameters": {
+&"class": "ParticleProcessMaterial",
+&"property": "initial_velocity_min"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 16,
+"kind": "local",
+"parameters": {
+&"name": "speed"
+},
+"position": Vector2(2100, 680)
+}, {
+"id": 17,
+"kind": "constant",
+"parameters": {
+&"value": 0.9
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 18,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 19,
+"kind": "local",
+"parameters": {
+&"name": "motion"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 20,
+"kind": "set_property",
+"parameters": {
+&"class": "ParticleProcessMaterial",
+&"property": "initial_velocity_max"
+},
+"position": Vector2(2100, 0)
+}],
+"wires": [[1, 1, 2, 1], [1, 4, 2, 2], [1, 0, 2, 0], [1, 1, 3, 1], [1, 3, 3, 2], [2, 0, 3, 0], [1, 1, 4, 0], [4, 0, 5, 1], [3, 0, 5, 0], [1, 2, 6, 0], [6, 0, 7, 1], [5, 0, 7, 0], [1, 2, 8, 0], [9, 0, 10, 1], [8, 0, 10, 2], [7, 0, 10, 0], [11, 0, 13, 0], [12, 0, 13, 1], [14, 0, 15, 1], [13, 0, 15, 2], [10, 0, 15, 0], [16, 0, 18, 0], [17, 0, 18, 1], [19, 0, 20, 1], [18, 0, 20, 2], [15, 0, 20, 0]]
+}, {
+"frames": [],
+"name": "colour_rain",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "glare",
+&"type": 3
+}, {
+&"name": "faded",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "../Sky"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "constant",
+"parameters": {
+&"value": "SkyCycle"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 4,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(300, 170)
+}, {
+"id": 5,
+"kind": "set_local",
+"parameters": {
+&"name": "sky"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 6,
+"kind": "constant",
+"parameters": {
+&"value": Color(0.23, 0.29, 0.37, 1)
+},
+"position": Vector2(600, 170)
+}, {
+"id": 7,
+"kind": "set_local",
+"parameters": {
+&"name": "calm"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 8,
+"kind": "local",
+"parameters": {
+&"name": "calm"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 9,
+"kind": "constant",
+"parameters": {
+&"value": Color(0.62, 0.68, 0.8, 1)
+},
+"position": Vector2(900, 340)
+}, {
+"id": 10,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Color",
+&"method": "lerp"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 11,
+"kind": "set_local",
+"parameters": {
+&"name": "lit"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 12,
+"kind": "local",
+"parameters": {
+&"name": "lit"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 13,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Color",
+&"method": "darkened"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 14,
+"kind": "set_local",
+"parameters": {
+&"name": "tint"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 15,
+"kind": "constant",
+"parameters": {
+&"value": "Rain"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": "Splashes"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 17,
+"kind": "make_array",
+"parameters": {
+&"pins": 2
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 18,
+"kind": "each",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 19,
+"kind": "set_local",
+"parameters": {
+&"name": "name"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 20,
+"kind": "local",
+"parameters": {
+&"name": "sky"
+},
+"position": Vector2(2100, 850)
+}, {
+"id": 21,
+"kind": "local",
+"parameters": {
+&"name": "name"
+},
+"position": Vector2(2100, 680)
+}, {
+"id": 22,
+"kind": "constant",
+"parameters": {
+&"value": true
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 23,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 24,
+"kind": "query_method",
+"parameters": {
+&"class": "SkyCycle",
+&"method": "find_child"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 25,
+"kind": "set_local",
+"parameters": {
+&"name": "found"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 26,
+"kind": "local",
+"parameters": {
+&"name": "found"
+},
+"position": Vector2(2400, 510)
+}, {
+"id": 27,
+"kind": "constant",
+"parameters": {
+&"value": null
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 28,
+"kind": "operator",
+"parameters": {
+&"operator": "!="
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 29,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(2400, 0)
+}, {
+"id": 30,
+"kind": "local",
+"parameters": {
+&"name": "tint"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 31,
+"kind": "set_local",
+"parameters": {
+&"name": "shade"
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 32,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(3000, 0)
+}, {
+"id": 33,
+"kind": "local",
+"parameters": {
+&"name": "name"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 34,
+"kind": "constant",
+"parameters": {
+&"value": "Splashes"
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 35,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 36,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(3300, 0)
+}, {
+"id": 37,
+"kind": "local",
+"parameters": {
+&"name": "tint"
+},
+"position": Vector2(3600, 510)
+}, {
+"id": 38,
+"kind": "constant",
+"parameters": {
+&"value": 0.45
+},
+"position": Vector2(3600, 340)
+}, {
+"id": 39,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Color",
+&"method": "darkened"
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 40,
+"kind": "set_local",
+"parameters": {
+&"name": "shade"
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 41,
+"kind": "local",
+"parameters": {
+&"name": "found"
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 42,
+"kind": "call_function",
+"parameters": {
+&"function": "drawn_with",
+&"pins": 1
+},
+"position": Vector2(3900, 0)
+}, {
+"id": 43,
+"kind": "set_local",
+"parameters": {
+&"name": "material"
+},
+"position": Vector2(4200, 0)
+}, {
+"id": 44,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(4500, 0)
+}, {
+"id": 45,
+"kind": "local",
+"parameters": {
+&"name": "name"
+},
+"position": Vector2(4800, 510)
+}, {
+"id": 46,
+"kind": "constant",
+"parameters": {
+&"value": "Rain"
+},
+"position": Vector2(4800, 340)
+}, {
+"id": 47,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(4800, 170)
+}, {
+"id": 48,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(4800, 0)
+}, {
+"id": 49,
+"kind": "constant",
+"parameters": {
+&"value": "rain"
+},
+"position": Vector2(5100, 510)
+}, {
+"id": 50,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "get_meta"
+},
+"position": Vector2(5100, 340)
+}, {
+"id": 51,
+"kind": "local",
+"parameters": {
+&"name": "material"
+},
+"position": Vector2(5100, 170)
+}, {
+"id": 52,
+"kind": "set_property",
+"parameters": {
+&"class": "ShaderMaterial",
+&"property": "shader"
+},
+"position": Vector2(5100, 0)
+}, {
+"id": 53,
+"kind": "local",
+"parameters": {
+&"name": "material"
+},
+"position": Vector2(5400, 510)
+}, {
+"id": 54,
+"kind": "constant",
+"parameters": {
+&"value": "tint"
+},
+"position": Vector2(5400, 340)
+}, {
+"id": 55,
+"kind": "local",
+"parameters": {
+&"name": "shade"
+},
+"position": Vector2(5400, 170)
+}, {
+"id": 56,
+"kind": "call_method",
+"parameters": {
+&"class": "ShaderMaterial",
+&"method": "set_shader_parameter"
+},
+"position": Vector2(5400, 0)
+}],
+"wires": [[2, 0, 4, 0], [4, 0, 5, 1], [1, 0, 5, 0], [6, 0, 7, 1], [5, 0, 7, 0], [8, 0, 10, 0], [9, 0, 10, 1], [1, 1, 10, 2], [10, 0, 11, 1], [7, 0, 11, 0], [12, 0, 13, 0], [1, 2, 13, 1], [13, 0, 14, 1], [11, 0, 14, 0], [15, 0, 17, 0], [16, 0, 17, 1], [17, 0, 18, 1], [14, 0, 18, 0], [18, 2, 19, 1], [18, 0, 19, 0], [20, 0, 24, 0], [21, 0, 24, 1], [22, 0, 24, 2], [23, 0, 24, 3], [24, 0, 25, 1], [19, 0, 25, 0], [26, 0, 28, 0], [27, 0, 28, 1], [28, 0, 29, 1], [25, 0, 29, 0], [30, 0, 31, 1], [29, 0, 31, 0], [31, 0, 32, 0], [33, 0, 35, 0], [34, 0, 35, 1], [35, 0, 36, 1], [32, 0, 36, 0], [37, 0, 39, 0], [38, 0, 39, 1], [39, 0, 40, 1], [36, 0, 40, 0], [41, 0, 42, 2], [32, 1, 42, 0], [42, 1, 43, 1], [42, 0, 43, 0], [43, 0, 44, 0], [45, 0, 47, 0], [46, 0, 47, 1], [47, 0, 48, 1], [44, 0, 48, 0], [49, 0, 50, 1], [51, 0, 52, 1], [50, 0, 52, 2], [48, 0, 52, 0], [53, 0, 56, 1], [54, 0, 56, 2], [55, 0, 56, 3], [44, 1, 56, 0]]
+}, {
+"frames": [],
+"name": "drawn_with",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "drawn",
+&"type": 24
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get_property",
+"parameters": {
+&"class": "MultiMeshInstance3D",
+&"property": "multimesh"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "set_local",
+"parameters": {
+&"name": "many"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "local",
+"parameters": {
+&"name": "many"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 5,
+"kind": "get_property",
+"parameters": {
+&"class": "MultiMesh",
+&"property": "mesh"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 6,
+"kind": "set_local",
+"parameters": {
+&"name": "quads"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 7,
+"kind": "local",
+"parameters": {
+&"name": "quads"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 8,
+"kind": "constant",
+"parameters": {
+&"value": 0
+},
+"position": Vector2(900, 340)
+}, {
+"id": 9,
+"kind": "query_method",
+"parameters": {
+&"class": "Mesh",
+&"method": "surface_get_material"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 10,
+"kind": "return",
+"parameters": {},
+"position": Vector2(900, 0)
+}],
+"wires": [[1, 1, 2, 0], [2, 0, 3, 1], [1, 0, 3, 0], [4, 0, 5, 0], [5, 0, 6, 1], [3, 0, 6, 0], [7, 0, 9, 0], [8, 0, 9, 1], [9, 0, 10, 1], [6, 0, 10, 0]]
+}]
+variables = []
+base_type = &"Entity3D"

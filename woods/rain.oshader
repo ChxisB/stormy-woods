@@ -1,0 +1,55 @@
+shader_type spatial;
+render_mode unshaded, world_vertex_coords, cull_disabled;
+
+// Takes the place of SkyCycle's rain shader, which draws every drop the same size and strength. It
+// reads the same uniforms, which SkyCycle keeps setting.
+uniform sampler2D shelter : filter_nearest, repeat_enable;
+uniform vec3 tint : source_color;
+uniform vec3 fall;
+uniform vec3 offset;
+uniform vec3 box;
+uniform float shelter_span;
+uniform vec2 shelter_low;
+
+varying float strength;
+
+vec3 hash(uint in_seed) {
+	uvec3 x = uvec3(in_seed) * uvec3(1597334677u, 3812015801u, 2798796415u);
+	x = (x ^ (x >> 15u)) * 0x2c1b3c6du;
+	return vec3((x ^ (x >> 16u)) >> 8u) / float(0xffffffu);
+}
+
+// Heavier rain that sweeps across in sheets. It is weaker between them.
+float sheet(vec2 at) {
+	float wave = sin(dot(at, vec2(0.45, 0.2)) - TIME * 3.1) * sin(dot(at, vec2(-0.17, 0.52)) - TIME * 2.2 + 1.7);
+	return mix(0.45, 1.0, smoothstep(-0.5, 0.7, wave));
+}
+
+void vertex() {
+	vec3 seed = hash(uint(INSTANCE_ID) + 1u);
+	vec3 kind = hash(uint(INSTANCE_ID) * 8009u + 7u);
+	vec3 low = CAMERA_POSITION_WORLD - box * 0.5;
+	// Big drops are fewer, longer, brighter and fall faster than small ones.
+	float big = kind.x * kind.x;
+	vec3 own = offset + vec3(0.0, -TIME * big * 4.0, 0.0);
+	vec3 center = low + mod(seed * box + own - low, box);
+	vec3 to_camera = CAMERA_POSITION_WORLD - center;
+	// Out to 3 m from the lens a drop is a broad bar, so it fades in from there.
+	float fade = smoothstep(0.9, 2.8, length(to_camera)) * (1.0 - smoothstep(9.0, 12.0, length(to_camera.xz)));
+	strength = fade * sheet(center.xz) * mix(0.42, 0.95, big) * mix(0.6, 1.0, kind.y);
+	vec3 along = normalize(normalize(fall) + (kind - 0.5) * vec3(0.12, 0.0, 0.12));
+	// The small push keeps the side defined when the camera looks along the fall.
+	vec3 side = normalize(cross(along, to_camera) + vec3(0.0001, 0.0, 0.0));
+	vec2 corner = UV - 0.5;
+	VERTEX = center + side * corner.x * mix(0.008, 0.019, kind.z) + along * corner.y * mix(0.16, 0.62, big);
+	// Past the grid the texels hold other places, so it counts as open there.
+	vec2 from_middle = abs(center.xz - shelter_low - shelter_span * 0.5);
+	if (max(from_middle.x, from_middle.y) < shelter_span * 0.5 && center.y < textureLod(shelter, center.xz / shelter_span, 0.0).r) {
+		VERTEX = center;
+	}
+}
+
+void fragment() {
+	ALBEDO = tint;
+	ALPHA = strength * (1.0 - abs(UV.x * 2.0 - 1.0)) * sin(UV.y * PI);
+}

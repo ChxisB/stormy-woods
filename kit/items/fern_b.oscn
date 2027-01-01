@@ -1,0 +1,9 @@
+[orb_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://kit/meshes/fern_b.ores" id="e1"]
+
+[node name="fern_b" type="Entity3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+extra_cull_margin = 0.122

@@ -1,0 +1,23 @@
+[orb_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://kit/textures/deadwood_albedo.png" id="e1"]
+[ext_resource type="Texture2D" path="res://kit/textures/deadwood_normal.png" id="e2"]
+
+[resource]
+albedo_texture = ExtResource("e1")
+normal_enabled = true
+normal_texture = ExtResource("e2")
+roughness_texture = ExtResource("e2")
+roughness_texture_channel = 3
+albedo_color = Color(1, 1, 1, 1)
+roughness = 1.0
+metallic = 0.0
+weather_enabled = true
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+wind = true
+wind_bend = 0.06
+wind_height = 8.0
+wind_flutter = 0.0
+wind_sway = 0.04
